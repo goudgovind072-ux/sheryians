@@ -1,187 +1,218 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: url('https://images.unsplash.com/photo-1518933165971-611dbc9c412d?auto=format&fit=crop&w=1470&q=80') no-repeat center center;
-            background-size: cover;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
-        .container {
-            width: 100%;
-            max-width: 400px;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 25px rgba(0, 0, 0, 0.2);
-        }
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      radial-gradient(circle at top, rgba(99,102,241,0.3), transparent 60%),
+      radial-gradient(circle at bottom, rgba(56,189,248,0.25), transparent 60%),
+      #020617;
+}
 
-        h2 {
-            text-align: center;
-            font-size: 24px;
-            margin-bottom: 10px;
-            color: #111;
-        }
+.auth-box{
+    width:100%;
+    max-width:420px;
+    padding:35px 30px;
+    border-radius:18px;
+    background:rgba(2,6,23,0.75);
+    backdrop-filter:blur(14px);
+    box-shadow:0 0 60px rgba(0,0,0,0.6);
+    border:1px solid #1e293b;
+    color:#e5e7eb;
+}
 
-        .subtext {
-            text-align: center;
-            font-size: 14px;
-            margin-bottom: 20px;
-            color: #555;
-        }
+.auth-box h2{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:6px;
+}
 
-        .subtext a {
-            color: #111;
-            font-weight: 600;
-            text-decoration: none;
-        }
+.auth-box p{
+    text-align:center;
+    font-size:14px;
+    color:#94a3b8;
+    margin-bottom:22px;
+}
 
-        input {
-            width: 100%;
-            padding: 12px 10px;
-            margin-bottom: 18px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 15px;
-            outline: none;
-        }
+.auth-box p a{
+    color:#38bdf8;
+    font-weight:600;
+    text-decoration:none;
+}
 
-        .password-box {
-            position: relative;
-        }
+.field{
+    margin-bottom:18px;
+}
 
-        .password-box span {
-            position: absolute;
-            right: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            font-size: 13px;
-            color: #111;
-            cursor: pointer;
-            user-select: none;
-        }
+.field input{
+    width:100%;
+    padding:13px 12px;
+    border-radius:10px;
+    background:#020617;
+    border:1px solid #1e293b;
+    color:white;
+    outline:none;
+    font-size:14px;
+}
 
-        .signin-btn {
-            width: 100%;
-            padding: 12px;
-            font-size: 16px;
-            background: #111;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+.field input:focus{
+    border-color:#38bdf8;
+    box-shadow:0 0 0 2px rgba(56,189,248,0.25);
+}
 
-        .google-btn {
-            width: 100%;
-            margin-top: 15px;
-            padding: 10px;
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
+.password-box{
+    position:relative;
+}
 
-        .footer-text {
-            text-align: center;
-            font-size: 12px;
-            color: #666;
-            margin-top: 18px;
-        }
+.password-box span{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:12px;
+    color:#38bdf8;
+    cursor:pointer;
+}
 
-        .footer-text a {
-            color: #111;
-            text-decoration: none;
-            font-weight: 500;
-        }
+.btn-primary{
+    width:100%;
+    margin-top:8px;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#38bdf8,#6366f1);
+    color:#020617;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
 
-        .messages p {
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 5px;
-            font-size: 14px;
-        }
+.btn-primary:hover{
+    transform:translateY(-1px);
+    box-shadow:0 8px 30px rgba(56,189,248,0.35);
+}
 
-        .messages .success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
+.btn-google{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border-radius:12px;
+    background:#020617;
+    border:1px solid #1e293b;
+    color:#e5e7eb;
+    cursor:pointer;
+    transition:0.3s;
+}
 
-        .messages .error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-    </style>
+.btn-google:hover{
+    border-color:#38bdf8;
+}
+
+.messages p{
+    padding:10px;
+    border-radius:8px;
+    font-size:13px;
+    margin-top:12px;
+}
+
+.messages .success{
+    background:#052e1b;
+    color:#22c55e;
+    border:1px solid #14532d;
+}
+
+.messages .error{
+    background:#3f0d12;
+    color:#f87171;
+    border:1px solid #7f1d1d;
+}
+
+.footer-text{
+    margin-top:18px;
+    text-align:center;
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.footer-text a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+</style>
 </head>
 
 <body>
-    <div class="container">
-        <h2>Sign In</h2>
-        <p class="subtext">
-            Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
-        </p>
 
-        <form method="POST">
-            {% csrf_token %}
-            <input type="text" name="email" placeholder="Enter Email" required>
+<div class="auth-box">
 
-            <div class="password-box">
-                <input type="password" name="password" id="password" placeholder="Password" required>
-                <span id="togglePwd">Show</span>
-            </div>
+    <h2>Welcome back 👋</h2>
+    <p>New here? <a href="{% url 'signup' %}">Create an account</a></p>
 
-            <button type="submit" class="signin-btn">Sign In</button>
-        </form>
+    <form method="POST">
+        {% csrf_token %}
 
-        <button class="google-btn">
-            Continue with Google
-        </button>
-
-        {% if messages %}
-        <div class="messages">
-            {% for message in messages %}
-            <p class="{{ message.tags }}">{{ message }}</p>
-            {% endfor %}
+        <div class="field">
+            <input type="text" name="email" placeholder="Email address" required>
         </div>
-        {% endif %}
 
+        <div class="field password-box">
+            <input type="password" name="password" id="password" placeholder="Password" required>
+            <span id="togglePwd">Show</span>
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+
+    <button class="btn-google">Continue with Google</button>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="footer-text">
+        By continuing, you agree to our <a href="#">Terms</a> & <a href="#">Privacy Policy</a>
     </div>
 
-    <script>
-        const pwd = document.getElementById("password");
-        const toggle = document.getElementById("togglePwd");
+</div>
 
-        toggle.addEventListener("click", () => {
-            if (pwd.type === "password") {
-                pwd.type = "text";
-                toggle.innerText = "Hide";
-            } else {
-                pwd.type = "password";
-                toggle.innerText = "Show";
-            }
-        });
-    </script>
+<script>
+const pwd = document.getElementById("password");
+const toggle = document.getElementById("togglePwd");
+
+toggle.addEventListener("click", () => {
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        toggle.innerText = "Hide";
+    } else {
+        pwd.type = "password";
+        toggle.innerText = "Show";
+    }
+});
+</script>
 
 </body>
-
 </html>

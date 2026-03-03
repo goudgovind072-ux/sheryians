@@ -1,187 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Course</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Course</title>
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at top, #1f2933, #0f172a);
-            font-family: "Segoe UI", sans-serif;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-        .glass-box {
-            width: 480px;
-            padding: 30px;
-            border-radius: 16px;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(14px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            color: #fff;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
 
-        h2 {
-            text-align: center;
-            margin-bottom: 25px;
-            letter-spacing: 1px;
-        }
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#f8fafc,#eef2ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
 
-        .field {
-            margin-bottom: 14px;
-        }
+.wrapper{
+    width:100%;
+    max-width:900px;
+    padding:40px 20px;
+}
 
-        label {
-            font-size: 13px;
-            opacity: 0.8;
-        }
+.card{
+    background:#ffffff;
+    border-radius:20px;
+    padding:35px 40px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.08);
+}
 
-        input,
-        textarea {
-            width: 100%;
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            padding: 10px;
-            margin-top: 5px;
-            color: #fff;
-            outline: none;
-            font-size: 14px;
-        }
+.card-header{
+    margin-bottom:30px;
+}
 
-        textarea {
-            resize: none;
-            height: 70px;
-        }
+.card-header h2{
+    font-size:30px;
+    color:#0f172a;
+    margin-bottom:6px;
+}
 
-        input::placeholder,
-        textarea::placeholder {
-            color: #9ca3af;
-        }
+.card-header p{
+    color:#64748b;
+    font-size:14px;
+}
 
-        input:focus,
-        textarea:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
-        }
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
 
-        .row {
-            display: flex;
-            gap: 10px;
-        }
+.full{
+    grid-column:1 / -1;
+}
 
-        .row .field {
-            flex: 1;
-        }
+.field label{
+    display:block;
+    margin-bottom:6px;
+    font-size:13px;
+    font-weight:600;
+    color:#334155;
+}
 
-        .checkbox {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-            font-size: 14px;
-        }
+.field input,
+.field textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1px solid #e2e8f0;
+    font-size:14px;
+    outline:none;
+}
 
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #38bdf8, #6366f1);
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.field textarea{
+    height:90px;
+    resize:none;
+}
 
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
-        }
-    </style>
+.field input:focus,
+.field textarea:focus{
+    border-color:#6366f1;
+    box-shadow:0 0 0 3px rgba(99,102,241,0.15);
+}
+
+.check{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:8px;
+    font-size:14px;
+    color:#334155;
+}
+
+.actions{
+    display:flex;
+    justify-content:flex-end;
+    margin-top:30px;
+}
+
+.btn{
+    padding:14px 30px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#6366f1,#3b82f6);
+    color:white;
+    font-weight:700;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(59,130,246,0.35);
+}
+
+@media(max-width:720px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+    .card{
+        padding:25px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="glass-box">
-        <h2>Add Course</h2>
+<div class="wrapper">
 
-        <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
+<div class="card">
 
-            <div class="field">
+    <div class="card-header">
+        <h2>📚 Add New Course</h2>
+        <p>Create and publish a new course for your platform</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-grid">
+
+            <div class="field full">
                 <label>Course Title</label>
-                <input type="text" name="title" placeholder="Python Full Stack">
+                <input type="text" name="title" placeholder="Python Full Stack Development">
             </div>
 
-            <div class="field">
+            <div class="field full">
                 <label>Short Description</label>
-                <textarea name="short_description" placeholder="One line overview"></textarea>
+                <textarea name="short_description" placeholder="One line about this course"></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Full Description</label>
+                <textarea name="full_description" placeholder="Complete course explanation"></textarea>
             </div>
 
             <div class="field">
-                <label>Full Description</label>
-                <textarea name="full_description" placeholder="Detailed course content"></textarea>
+                <label>Original Price</label>
+                <input type="number" name="price_original">
             </div>
 
-            <div class="row">
-                <div class="field">
-                    <label>Original Price</label>
-                    <input type="number" name="price_original">
-                </div>
-
-                <div class="field">
-                    <label>Discounted Price</label>
-                    <input type="number" name="price_discounted">
-                </div>
+            <div class="field">
+                <label>Discounted Price</label>
+                <input type="number" name="price_discounted">
             </div>
 
-            <div class="row">
-                <div class="field">
-                    <label>Discount %</label>
-                    <input type="number" name="discount_percentage">
-                </div>
-
-                <div class="field">
-                    <label>Language</label>
-                    <input type="text" name="language">
-                </div>
+            <div class="field">
+                <label>Discount %</label>
+                <input type="number" name="discount_percentage">
             </div>
 
-            <div class="row">
-                <div class="field">
-                    <label>Schedule</label>
-                    <input type="text" name="schedule">
-                </div>
-
-                <div class="field">
-                    <label>Validity</label>
-                    <input type="text" name="course_validity">
-                </div>
+            <div class="field">
+                <label>Language</label>
+                <input type="text" name="language">
             </div>
 
-            <div class="checkbox">
+            <div class="field">
+                <label>Schedule</label>
+                <input type="text" name="schedule">
+            </div>
+
+            <div class="field">
+                <label>Validity</label>
+                <input type="text" name="course_validity">
+            </div>
+
+            <div class="field full check">
                 <input type="checkbox" name="is_live">
                 <span>Live Course</span>
             </div>
 
-            <div class="field">
+            <div class="field full">
                 <label>Course Image</label>
                 <input type="file" name="image">
             </div>
 
-            <button type="submit">Create Course</button>
-        </form>
-    </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn">Create Course</button>
+        </div>
+    </form>
+
+</div>
+</div>
 
 </body>
-
 </html>
